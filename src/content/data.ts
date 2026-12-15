@@ -341,6 +341,9 @@ export type Article = { title: string; href: string; date: string; lang: Article
  * (see articles.ts); this list is the fallback when the dev.to API is unreachable.
  */
 export const articles: Article[] = [
+  { title: "Seu sistema já caiu. Só falta o pico chegar.", href: "https://dev.to/renanbastos93/seu-sistema-ja-caiu-so-falta-o-pico-chegar-3n5o", date: "2026-12-15", lang: "pt", source: "dev.to" },
+  { title: "Funções anônimas são mais lentas em Go? Medi os 6 cenários e só 1 custa caro", href: "https://dev.to/renanbastos93/funcoes-anonimas-sao-mais-lentas-em-go-medi-os-6-cenarios-e-so-1-custa-caro-k2i", date: "2026-11-03", lang: "pt", source: "dev.to" },
+  { title: "Seu servidor pode estar confiando em certificados falsos. Veja como testar e corrigir.", href: "https://dev.to/renanbastos93/seu-servidor-pode-estar-confiando-em-certificados-falsos-veja-como-testar-e-corrigir-57lc", date: "2026-11-03", lang: "pt", source: "dev.to" },
   { title: "The Rise of Solution Architects in the Age of Artificial Intelligence", href: "https://dev.to/renanbastos93/the-rise-of-solution-architects-in-the-age-of-artificial-intelligence-824", date: "2026-04-24", lang: "en", source: "dev.to" },
   { title: "Seu app Go no K8s está usando até 20x mais CPU do que deveria (e como corrigir do jeito certo)", href: "https://dev.to/renanbastos93/seu-app-go-no-k8s-esta-usando-ate-20x-mais-cpu-do-que-deveria-e-como-corrigir-do-jeito-certo-3g15", date: "2026-02-27", lang: "pt", source: "dev.to" },
   { title: "Pipeline em Go - Compondo operações de forma elegante e simples", href: "https://dev.to/renanbastos93/pipeline-em-go-compondo-operacoes-de-forma-elegante-e-simples-16p3", date: "2025-10-10", lang: "pt", source: "dev.to" },
