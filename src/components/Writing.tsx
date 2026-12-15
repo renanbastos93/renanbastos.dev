@@ -46,7 +46,11 @@ export function Writing({ articles }: { articles: Article[] }) {
 
       <ul className="mt-6 divide-y divide-line border-y border-line">
         {visible.map((article) => (
-          <li key={article.href}>
+          <li
+            key={article.href}
+            id={article.slug}
+            className="target:-mx-3 target:rounded-lg target:bg-accent-soft target:px-3"
+          >
             <ExternalLink
               href={article.href}
               showIcon={false}

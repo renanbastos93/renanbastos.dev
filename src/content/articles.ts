@@ -13,6 +13,29 @@ type DevtoArticle = {
   language: string | null;
 };
 
+/** Ids the page already uses, which an article anchor must not take. */
+const RESERVED_IDS = new Set([
+  "main", "top", "about", "services", "experience", "projects", "homelab", "open-source", "writing", "contact",
+]);
+
+/** Slug for a dev.to post without a hand-picked one: its URL slug minus the trailing id dev.to appends. */
+function slugFromUrl(url: string): string {
+  const last = new URL(url).pathname.split("/").filter(Boolean).pop() ?? "";
+  return last.replace(/-[a-z0-9]{1,6}$/, "") || last;
+}
+
+/** Makes every slug a unique, unreserved element id. Oldest articles keep theirs, so links stay stable. */
+function withUniqueSlugs(newestFirst: Article[]): Article[] {
+  const taken = new Set(RESERVED_IDS);
+  const unique = [...newestFirst].reverse().map((article) => {
+    let slug = article.slug;
+    for (let n = 2; taken.has(slug) || slug.endsWith("-title"); n++) slug = `${article.slug}-${n}`;
+    taken.add(slug);
+    return { ...article, slug };
+  });
+  return unique.reverse();
+}
+
 async function fetchDevto(): Promise<Article[]> {
   const response = await fetch(DEVTO_API, {
     headers: { Accept: "application/vnd.forem.api-v1+json" },
@@ -21,14 +44,15 @@ async function fetchDevto(): Promise<Article[]> {
   });
   if (!response.ok) throw new Error(`dev.to API responded ${response.status}`);
   const data: DevtoArticle[] = await response.json();
-  const knownLang = new Map(snapshot.map((article) => [article.href, article.lang]));
+  const known = new Map(snapshot.map((article) => [article.href, article]));
   return data.map((article) => ({
+    slug: known.get(article.url)?.slug ?? slugFromUrl(article.url),
     title: article.title,
     href: article.url,
     date: article.published_at.slice(0, 10),
     lang: article.language === "pt" || article.language === "en"
       ? (article.language as ArticleLang)
-      : (knownLang.get(article.url) ?? "en"),
+      : (known.get(article.url)?.lang ?? "en"),
     source: "dev.to",
   }));
 }
@@ -47,5 +71,5 @@ export async function getArticles(): Promise<Article[]> {
   }
   const byHref = new Map<string, Article>();
   for (const article of [...snapshot, ...live]) byHref.set(article.href, article);
-  return [...byHref.values()].sort((a, b) => b.date.localeCompare(a.date));
+  return withUniqueSlugs([...byHref.values()].sort((a, b) => b.date.localeCompare(a.date)));
 }

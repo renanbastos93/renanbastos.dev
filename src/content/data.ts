@@ -334,32 +334,38 @@ export const contributions: Contribution[] = [
 ];
 
 export type ArticleLang = "pt" | "en";
-export type Article = { title: string; href: string; date: string; lang: ArticleLang; source: "dev.to" | "Medium" };
+export type Article = {
+  /** Short anchor for sharing: renanbastos.dev/#<slug> scrolls to the article in the list. */
+  slug: string;
+  title: string; href: string; date: string; lang: ArticleLang; source: "dev.to" | "Medium";
+};
 
 /**
  * Medium posts, plus a snapshot of the dev.to posts. New dev.to posts show up on their own
  * (see articles.ts); this list is the fallback when the dev.to API is unreachable.
+ * A dev.to post that is not listed here gets a long slug taken from its URL, so add it
+ * here to give it a short one. Slugs are public links: do not rename them.
  */
 export const articles: Article[] = [
-  { title: "Seu sistema já caiu. Só falta o pico chegar.", href: "https://dev.to/renanbastos93/seu-sistema-ja-caiu-so-falta-o-pico-chegar-3n5o", date: "2026-12-15", lang: "pt", source: "dev.to" },
-  { title: "Funções anônimas são mais lentas em Go? Medi os 6 cenários e só 1 custa caro", href: "https://dev.to/renanbastos93/funcoes-anonimas-sao-mais-lentas-em-go-medi-os-6-cenarios-e-so-1-custa-caro-k2i", date: "2026-11-03", lang: "pt", source: "dev.to" },
-  { title: "Seu servidor pode estar confiando em certificados falsos. Veja como testar e corrigir.", href: "https://dev.to/renanbastos93/seu-servidor-pode-estar-confiando-em-certificados-falsos-veja-como-testar-e-corrigir-57lc", date: "2026-11-03", lang: "pt", source: "dev.to" },
-  { title: "The Rise of Solution Architects in the Age of Artificial Intelligence", href: "https://dev.to/renanbastos93/the-rise-of-solution-architects-in-the-age-of-artificial-intelligence-824", date: "2026-04-24", lang: "en", source: "dev.to" },
-  { title: "Seu app Go no K8s está usando até 20x mais CPU do que deveria (e como corrigir do jeito certo)", href: "https://dev.to/renanbastos93/seu-app-go-no-k8s-esta-usando-ate-20x-mais-cpu-do-que-deveria-e-como-corrigir-do-jeito-certo-3g15", date: "2026-02-27", lang: "pt", source: "dev.to" },
-  { title: "Pipeline em Go - Compondo operações de forma elegante e simples", href: "https://dev.to/renanbastos93/pipeline-em-go-compondo-operacoes-de-forma-elegante-e-simples-16p3", date: "2025-10-10", lang: "pt", source: "dev.to" },
-  { title: "Por que você deve repensar o uso de Regex em validações de strings em Go", href: "https://dev.to/renanbastos93/por-que-voce-deve-repensar-o-uso-de-regex-em-validacoes-de-strings-no-go-1cdi", date: "2025-02-23", lang: "pt", source: "dev.to" },
-  { title: "Criando meu pacote de erro usando Go", href: "https://dev.to/renanbastos93/criando-meu-pacote-de-erro-usando-go-76", date: "2024-01-02", lang: "pt", source: "dev.to" },
-  { title: "Como Fazer Restore do MongoDB usando mongorestore com Arquivos wiredTriger", href: "https://dev.to/renanbastos93/como-fazer-restore-do-mongodb-usando-mongorestore-com-arquivos-wiredtriger-47af", date: "2023-12-03", lang: "pt", source: "dev.to" },
-  { title: "Qual a diferença de usar um receiver com ou sem ponteiro em Go?", href: "https://dev.to/renanbastos93/qual-a-diferenca-de-usar-um-receiver-com-ou-sem-ponteiro-em-go-2do8", date: "2023-09-25", lang: "pt", source: "dev.to" },
-  { title: "Criando um JSON Unmarshal personalizado em Go", href: "https://dev.to/renanbastos93/como-faco-para-substituir-o-unmarshaljson-corretamente-4o2m", date: "2023-09-13", lang: "pt", source: "dev.to" },
-  { title: "Boneless: a CLI to create your apps with Go", href: "https://dev.to/renanbastos93/boneless-a-cli-to-create-your-apps-with-go-31kh", date: "2023-06-28", lang: "en", source: "dev.to" },
-  { title: "Como verificar se o contexto tem um prazo para finalizar em Golang", href: "https://medium.com/@renanbastos93/como-verificar-se-o-contexto-tem-um-prazo-para-finalizar-em-golang-45435f825c40", date: "2023-02-02", lang: "pt", source: "Medium" },
-  { title: "How to verify if the context has a deadline", href: "https://dev.to/renanbastos93/how-to-verify-if-my-context-has-a-deadline-4268", date: "2023-01-31", lang: "en", source: "dev.to" },
-  { title: "Do we must implements unit test just to have coverage?", href: "https://dev.to/renanbastos93/do-we-must-implements-unit-test-just-to-have-coverage-1gm2", date: "2022-10-28", lang: "en", source: "dev.to" },
-  { title: "Assinatura de commits com múltiplos e-mails", href: "https://medium.com/tc-tecnologia-e-produtos/assinatura-de-commits-com-m%C3%BAltiplos-e-mails-350d21dab560", date: "2022-08-18", lang: "pt", source: "Medium" },
-  { title: "Using redirect middleware with GoFiber", href: "https://dev.to/renanbastos93/using-redirect-middleware-with-gofiber-1n37", date: "2021-12-16", lang: "en", source: "dev.to" },
-  { title: "Usando promisify NodeJS 8", href: "https://medium.com/@renanbastos93/usando-promisify-nodejs-8-94170ff19460", date: "2017-06-24", lang: "pt", source: "Medium" },
-  { title: "Criando um sistema de paginação simples com JavaScript", href: "https://medium.com/@renanbastos93/criando-um-sistema-de-pagina%C3%A7%C3%A3o-simples-com-javascript-d2dd853741ea", date: "2017-06-07", lang: "pt", source: "Medium" },
+  { slug: "sistema-caiu", title: "Seu sistema já caiu. Só falta o pico chegar.", href: "https://dev.to/renanbastos93/seu-sistema-ja-caiu-so-falta-o-pico-chegar-3n5o", date: "2026-12-15", lang: "pt", source: "dev.to" },
+  { slug: "funcoes-anonimas", title: "Funções anônimas são mais lentas em Go? Medi os 6 cenários e só 1 custa caro", href: "https://dev.to/renanbastos93/funcoes-anonimas-sao-mais-lentas-em-go-medi-os-6-cenarios-e-so-1-custa-caro-k2i", date: "2026-11-03", lang: "pt", source: "dev.to" },
+  { slug: "certificados-falsos", title: "Seu servidor pode estar confiando em certificados falsos. Veja como testar e corrigir.", href: "https://dev.to/renanbastos93/seu-servidor-pode-estar-confiando-em-certificados-falsos-veja-como-testar-e-corrigir-57lc", date: "2026-11-03", lang: "pt", source: "dev.to" },
+  { slug: "solution-architects", title: "The Rise of Solution Architects in the Age of Artificial Intelligence", href: "https://dev.to/renanbastos93/the-rise-of-solution-architects-in-the-age-of-artificial-intelligence-824", date: "2026-04-24", lang: "en", source: "dev.to" },
+  { slug: "go-k8s-cpu", title: "Seu app Go no K8s está usando até 20x mais CPU do que deveria (e como corrigir do jeito certo)", href: "https://dev.to/renanbastos93/seu-app-go-no-k8s-esta-usando-ate-20x-mais-cpu-do-que-deveria-e-como-corrigir-do-jeito-certo-3g15", date: "2026-02-27", lang: "pt", source: "dev.to" },
+  { slug: "pipeline-go", title: "Pipeline em Go - Compondo operações de forma elegante e simples", href: "https://dev.to/renanbastos93/pipeline-em-go-compondo-operacoes-de-forma-elegante-e-simples-16p3", date: "2025-10-10", lang: "pt", source: "dev.to" },
+  { slug: "regex-go", title: "Por que você deve repensar o uso de Regex em validações de strings em Go", href: "https://dev.to/renanbastos93/por-que-voce-deve-repensar-o-uso-de-regex-em-validacoes-de-strings-no-go-1cdi", date: "2025-02-23", lang: "pt", source: "dev.to" },
+  { slug: "pacote-erro-go", title: "Criando meu pacote de erro usando Go", href: "https://dev.to/renanbastos93/criando-meu-pacote-de-erro-usando-go-76", date: "2024-01-02", lang: "pt", source: "dev.to" },
+  { slug: "mongorestore", title: "Como Fazer Restore do MongoDB usando mongorestore com Arquivos wiredTriger", href: "https://dev.to/renanbastos93/como-fazer-restore-do-mongodb-usando-mongorestore-com-arquivos-wiredtriger-47af", date: "2023-12-03", lang: "pt", source: "dev.to" },
+  { slug: "receiver-ponteiro", title: "Qual a diferença de usar um receiver com ou sem ponteiro em Go?", href: "https://dev.to/renanbastos93/qual-a-diferenca-de-usar-um-receiver-com-ou-sem-ponteiro-em-go-2do8", date: "2023-09-25", lang: "pt", source: "dev.to" },
+  { slug: "json-unmarshal", title: "Criando um JSON Unmarshal personalizado em Go", href: "https://dev.to/renanbastos93/como-faco-para-substituir-o-unmarshaljson-corretamente-4o2m", date: "2023-09-13", lang: "pt", source: "dev.to" },
+  { slug: "boneless", title: "Boneless: a CLI to create your apps with Go", href: "https://dev.to/renanbastos93/boneless-a-cli-to-create-your-apps-with-go-31kh", date: "2023-06-28", lang: "en", source: "dev.to" },
+  { slug: "contexto-prazo", title: "Como verificar se o contexto tem um prazo para finalizar em Golang", href: "https://medium.com/@renanbastos93/como-verificar-se-o-contexto-tem-um-prazo-para-finalizar-em-golang-45435f825c40", date: "2023-02-02", lang: "pt", source: "Medium" },
+  { slug: "context-deadline", title: "How to verify if the context has a deadline", href: "https://dev.to/renanbastos93/how-to-verify-if-my-context-has-a-deadline-4268", date: "2023-01-31", lang: "en", source: "dev.to" },
+  { slug: "test-coverage", title: "Do we must implements unit test just to have coverage?", href: "https://dev.to/renanbastos93/do-we-must-implements-unit-test-just-to-have-coverage-1gm2", date: "2022-10-28", lang: "en", source: "dev.to" },
+  { slug: "assinatura-commits", title: "Assinatura de commits com múltiplos e-mails", href: "https://medium.com/tc-tecnologia-e-produtos/assinatura-de-commits-com-m%C3%BAltiplos-e-mails-350d21dab560", date: "2022-08-18", lang: "pt", source: "Medium" },
+  { slug: "gofiber-redirect", title: "Using redirect middleware with GoFiber", href: "https://dev.to/renanbastos93/using-redirect-middleware-with-gofiber-1n37", date: "2021-12-16", lang: "en", source: "dev.to" },
+  { slug: "promisify", title: "Usando promisify NodeJS 8", href: "https://medium.com/@renanbastos93/usando-promisify-nodejs-8-94170ff19460", date: "2017-06-24", lang: "pt", source: "Medium" },
+  { slug: "paginacao-js", title: "Criando um sistema de paginação simples com JavaScript", href: "https://medium.com/@renanbastos93/criando-um-sistema-de-pagina%C3%A7%C3%A3o-simples-com-javascript-d2dd853741ea", date: "2017-06-07", lang: "pt", source: "Medium" },
 ];
 
 export const mergedPullRequests = contributions.reduce((n, c) => n + c.prs.length, 0);
