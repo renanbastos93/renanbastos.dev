@@ -347,6 +347,7 @@ export type Article = {
  * here to give it a short one. Slugs are public links: do not rename them.
  */
 export const articles: Article[] = [
+  { slug: "cpu-gpu-tpu-lpu", title: "CPU, GPU, TPU e LPU: fui estudar qual gargalo cada uma resolve", href: "https://dev.to/renanbastos93/cpu-gpu-tpu-e-lpu-fui-estudar-qual-gargalo-cada-uma-resolve-2l35", date: "2026-12-16", lang: "pt", source: "dev.to" },
   { slug: "sistema-caiu", title: "Seu sistema já caiu. Só falta o pico chegar.", href: "https://dev.to/renanbastos93/seu-sistema-ja-caiu-so-falta-o-pico-chegar-3n5o", date: "2026-12-15", lang: "pt", source: "dev.to" },
   { slug: "funcoes-anonimas", title: "Funções anônimas são mais lentas em Go? Medi os 6 cenários e só 1 custa caro", href: "https://dev.to/renanbastos93/funcoes-anonimas-sao-mais-lentas-em-go-medi-os-6-cenarios-e-so-1-custa-caro-k2i", date: "2026-11-03", lang: "pt", source: "dev.to" },
   { slug: "certificados-falsos", title: "Seu servidor pode estar confiando em certificados falsos. Veja como testar e corrigir.", href: "https://dev.to/renanbastos93/seu-servidor-pode-estar-confiando-em-certificados-falsos-veja-como-testar-e-corrigir-57lc", date: "2026-11-03", lang: "pt", source: "dev.to" },
